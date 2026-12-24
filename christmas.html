@@ -1,0 +1,3220 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Merry Christmas, My Love!</title>
+
+<!-- Tailwind CSS -->
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Fonts: Pinyon Script & Cormorant Garamond -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<link
+
+href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap"
+
+rel="stylesheet"
+
+/>
+
+
+
+<style>
+
+:root {
+
+--wine-deep: #2B0408;
+
+--wine-mid: #4E0A12;
+
+--wine-glow: #6B111C;
+
+--cream: #FDF9F3;
+
+--cream-warm: #F6ECDC;
+
+--gold: #E8C87A;
+
+--gold-soft: #F5E1A8;
+
+--gold-deep: #B8913D;
+
+--blush: #F3C4C8;
+
+}
+
+
+
+{
+box-sizing: border-box;
+
+}
+
+
+
+html, body {
+
+margin: 0;
+
+padding: 0;
+
+min-height: 100%;
+
+background-color: var(--wine-deep);
+
+color: var(--cream);
+
+font-family: 'Cormorant Garamond', serif;
+
+overflow-x: hidden;
+
+-webkit-tap-highlight-color: transparent;
+
+}
+
+
+
+/* Rich layered wine-burgundy atmospheric canvas */
+
+body {
+
+background:
+
+radial-gradient(ellipse 80% 60% at 50% 25%, rgba(107, 17, 28, 0.92) 0%, rgba(78, 10, 18, 0.96) 52%, rgba(43, 4, 8, 1) 100%),
+
+radial-gradient(circle at 15% 80%, rgba(120, 22, 34, 0.55) 0%, transparent 50%),
+
+radial-gradient(circle at 85% 18%, rgba(232, 200, 122, 0.12) 0%, transparent 45%);
+
+}
+
+
+
+/* Soft dreamy bokeh light orbs */
+
+.bokeh-layer {
+
+position: fixed;
+
+inset: 0;
+
+pointer-events: none;
+
+overflow: hidden;
+
+z-index: 1;
+
+}
+
+
+
+.bokeh-orb {
+
+position: absolute;
+
+border-radius: 50%;
+
+filter: blur(44px);
+
+opacity: 0.22;
+
+animation: bokehDrift 16s ease-in-out infinite alternate;
+
+}
+
+
+
+@keyframes bokehDrift {
+
+0% { transform: translate(0, 0) scale(1); }
+
+100% { transform: translate(26px, -22px) scale(1.12); }
+
+}
+
+
+
+/* Delicate double-line champagne gold ornamental frame inset around the viewport */
+
+.ornate-frame {
+
+position: fixed;
+
+inset: 12px;
+
+pointer-events: none;
+
+z-index: 30;
+
+border: 1px solid rgba(232, 200, 122, 0.38);
+
+border-radius: 18px;
+
+box-shadow: inset 0 0 0 5px rgba(43, 4, 8, 0.25), inset 0 0 0 6px rgba(232, 200, 122, 0.18);
+
+}
+
+
+
+@media (min-width: 640px) {
+
+.ornate-frame {
+
+inset: 18px;
+
+border-radius: 22px;
+
+}
+
+}
+
+
+
+.corner-flourish {
+
+position: fixed;
+
+width: 40px;
+
+height: 40px;
+
+pointer-events: none;
+
+z-index: 31;
+
+color: rgba(232, 200, 122, 0.58);
+
+}
+
+
+
+.corner-tl { top: 10px; left: 10px; }
+
+.corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+
+.corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+
+.corner-br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+
+
+@media (min-width: 640px) {
+
+.corner-tl { top: 16px; left: 16px; }
+
+.corner-tr { top: 16px; right: 16px; }
+
+.corner-bl { bottom: 16px; left: 16px; }
+
+.corner-br { bottom: 16px; right: 16px; }
+
+}
+
+
+
+/* Typography helpers */
+
+.font-script {
+
+font-family: 'Pinyon Script', cursive;
+
+font-weight: 400;
+
+}
+
+
+
+.font-editorial {
+
+font-family: 'Cormorant Garamond', serif;
+
+}
+
+
+
+/* Gold shimmer text subtle glow */
+
+.title-glow {
+
+text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5), 0 0 32px rgba(232, 200, 122, 0.18);
+
+}
+
+
+
+/* Smooth fade + scale page transition system */
+
+.page-section {
+
+display: none;
+
+opacity: 0;
+
+transform: translateY(16px) scale(0.975);
+
+transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+
+transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+
+min-height: 100dvh;
+
+width: 100%;
+
+position: relative;
+
+z-index: 10;
+
+}
+
+
+
+.page-section.active {
+
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+justify-content: center;
+
+opacity: 1;
+
+transform: translateY(0) scale(1);
+
+}
+
+
+
+.page-section.entering {
+
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+justify-content: center;
+
+opacity: 0;
+
+transform: translateY(18px) scale(0.975);
+
+}
+
+
+
+/* Drifting gold stardust & tiny snow particles */
+
+.snow-layer {
+
+position: fixed;
+
+inset: 0;
+
+pointer-events: none;
+
+overflow: hidden;
+
+z-index: 2;
+
+}
+
+
+
+@keyframes fallDrift {
+
+0% {
+
+transform: translateY(-8vh) translateX(0) rotate(0deg);
+
+opacity: 0;
+
+}
+
+15% { opacity: 0.8; }
+
+85% { opacity: 0.55; }
+
+100% {
+
+transform: translateY(108vh) translateX(32px) rotate(220deg);
+
+opacity: 0;
+
+}
+
+}
+
+
+
+.stardust {
+
+position: absolute;
+
+top: -8%;
+
+user-select: none;
+
+animation-name: fallDrift;
+
+animation-timing-function: linear;
+
+animation-iteration-count: infinite;
+
+}
+
+
+
+/* Gift box floating & lid-opening burst */
+
+@keyframes giftFloat {
+
+0%, 100% { transform: translateY(0) scale(1); }
+
+50% { transform: translateY(-10px) scale(1.018); }
+
+}
+
+
+
+.gift-box-btn {
+
+animation: giftFloat 3.6s ease-in-out infinite;
+
+transition: transform 0.35s ease, filter 0.35s ease;
+
+cursor: pointer;
+
+}
+
+
+
+.gift-box-btn:hover {
+
+animation-play-state: paused;
+
+transform: scale(1.055) rotate(-1deg);
+
+filter: drop-shadow(0 20px 38px rgba(232, 200, 122, 0.35));
+
+}
+
+
+
+.gift-lid {
+
+transform-origin: center bottom;
+
+transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+
+}
+
+
+
+.gift-box-btn.opening {
+
+animation: none;
+
+transform: scale(1.06);
+
+filter: drop-shadow(0 0 42px rgba(245, 225, 168, 0.65));
+
+}
+
+
+
+.gift-box-btn.opening .gift-lid {
+
+transform: translateY(-42px) rotate(-16deg);
+
+opacity: 0.88;
+
+}
+
+
+
+/* Twinkling sparkles */
+
+@keyframes twinkle {
+
+0%, 100% { opacity: 0.28; transform: scale(0.84); }
+
+50% { opacity: 1; transform: scale(1.18); }
+
+}
+
+
+
+.twinkle { animation: twinkle 2.8s ease-in-out infinite; }
+
+.twinkle-d1 { animation-delay: 0.7s; }
+
+.twinkle-d2 { animation-delay: 1.4s; }
+
+.twinkle-d3 { animation-delay: 2.1s; }
+
+
+
+@keyframes softPulse {
+
+0%, 100% { opacity: 0.7; }
+
+50% { opacity: 1; }
+
+}
+
+.pulse-soft { animation: softPulse 2.8s ease-in-out infinite; }
+
+
+
+/* Burst sparkle particle on gift open */
+
+@keyframes burstOut {
+
+0% { transform: translate(0, 0) scale(0.4); opacity: 1; }
+
+100% { transform: translate(var(--tx), var(--ty)) scale(1.2); opacity: 0; }
+
+}
+
+
+
+.burst-spark {
+
+position: fixed;
+
+pointer-events: none;
+
+z-index: 60;
+
+color: var(--gold-soft);
+
+animation: burstOut 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+}
+
+
+
+/* Glassmorphic pedestal gift menu tiles */
+
+.glass-tile {
+
+background: linear-gradient(145deg, rgba(253, 249, 243, 0.09) 0%, rgba(107, 17, 28, 0.28) 100%);
+
+border: 1px solid rgba(232, 200, 122, 0.28);
+
+box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+backdrop-filter: blur(10px);
+
+-webkit-backdrop-filter: blur(10px);
+
+transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+
+border-color 0.35s ease,
+
+box-shadow 0.35s ease;
+
+}
+
+
+
+.glass-tile:hover {
+
+transform: translateY(-10px) scale(1.03);
+
+border-color: rgba(245, 225, 168, 0.72);
+
+box-shadow: 0 26px 46px rgba(0, 0, 0, 0.48), 0 0 32px rgba(232, 200, 122, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+}
+
+
+
+/* Stacked cotton paper love letter */
+
+.letter-back {
+
+transform: rotate(-3.4deg) translate(-10px, 8px);
+
+background: #EFE4D4;
+
+border: 1px solid rgba(184, 145, 61, 0.25);
+
+}
+
+
+
+.letter-front {
+
+transform: rotate(-0.8deg);
+
+background-color: #FDF9F3;
+
+background-image: repeating-linear-gradient(
+
+to bottom,
+
+transparent 0px,
+
+transparent 31px,
+
+rgba(184, 145, 61, 0.16) 32px
+
+);
+
+box-shadow: 0 26px 58px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(184, 145, 61, 0.08);
+
+border: 1px solid #E6D5BD;
+
+}
+
+
+
+/* Clean Polaroids with masking tape & NO text underneath */
+
+.polaroid {
+
+background: #FDF9F3;
+
+padding: 12px 12px 48px 12px;
+
+border-radius: 3px;
+
+box-shadow: 0 22px 44px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.2);
+
+transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s ease;
+
+position: relative;
+
+}
+
+
+
+.polaroid:hover {
+
+transform: translateY(-10px) rotate(0deg) scale(1.045) !important;
+
+box-shadow: 0 30px 56px rgba(0, 0, 0, 0.6);
+
+z-index: 25;
+
+}
+
+
+
+.tape-strip {
+
+position: absolute;
+
+top: -11px;
+
+left: 50%;
+
+width: 68px;
+
+height: 22px;
+
+transform: translateX(-50%) rotate(-3deg);
+
+background: linear-gradient(135deg, rgba(243, 196, 200, 0.68) 0%, rgba(232, 200, 122, 0.52) 100%);
+
+border-left: 1px dashed rgba(255, 255, 255, 0.45);
+
+border-right: 1px dashed rgba(255, 255, 255, 0.45);
+
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+
+backdrop-filter: blur(2px);
+
+z-index: 5;
+
+pointer-events: none;
+
+}
+
+
+
+.tape-strip.gold-tape {
+
+background: linear-gradient(135deg, rgba(245, 225, 168, 0.7) 0%, rgba(232, 200, 122, 0.5) 100%);
+
+transform: translateX(-50%) rotate(4deg);
+
+}
+
+
+
+/* Warm fairy light glow */
+
+@keyframes fairyGlow {
+
+0%, 100% { filter: drop-shadow(0 0 6px #FFE6A3) drop-shadow(0 0 12px rgba(255, 220, 140, 0.6)); opacity: 0.9; }
+
+50% { filter: drop-shadow(0 0 10px #FFF1CC) drop-shadow(0 0 20px rgba(255, 225, 150, 0.9)); opacity: 1; }
+
+}
+
+
+
+.fairy-bulb { animation: fairyGlow 2.4s ease-in-out infinite; }
+
+.fairy-alt { animation-delay: 1.2s; }
+
+
+
+/* Spinning vinyl record */
+
+@keyframes spinVinyl {
+
+from { transform: rotate(0deg); }
+
+to { transform: rotate(360deg); }
+
+}
+
+.vinyl-spin { animation: spinVinyl 10s linear infinite; }
+
+
+
+/* Elegant champagne-gold pill buttons with shimmer hover */
+
+.btn-ghost-gold {
+
+background: rgba(43, 4, 8, 0.45);
+
+border: 1px solid rgba(232, 200, 122, 0.48);
+
+color: var(--cream);
+
+backdrop-filter: blur(6px);
+
+transition: all 0.28s ease;
+
+}
+
+
+
+.btn-ghost-gold:hover {
+
+background: rgba(232, 200, 122, 0.16);
+
+border-color: var(--gold-soft);
+
+transform: translateY(-2px);
+
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+
+}
+
+
+
+.btn-luxe-gold {
+
+position: relative;
+
+overflow: hidden;
+
+background: linear-gradient(135deg, #F5E1A8 0%, #E8C87A 50%, #C69C42 100%);
+
+color: #2B0408;
+
+border: 1px solid #F5E1A8;
+
+box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+
+transition: transform 0.28s ease, box-shadow 0.28s ease;
+
+}
+
+
+
+.btn-luxe-gold:hover {
+
+transform: translateY(-2px);
+
+box-shadow: 0 14px 30px rgba(232, 200, 122, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+}
+
+
+
+.btn-luxe-gold::after {
+
+content: '';
+
+position: absolute;
+
+top: 0;
+
+left: -120%;
+
+width: 60%;
+
+height: 100%;
+
+background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+
+transform: skewX(-22deg);
+
+transition: left 0.55s ease;
+
+}
+
+
+
+.btn-luxe-gold:hover::after {
+
+left: 140%;
+
+}
+
+
+
+/* Navigation progress dots */
+
+.dot-indicator {
+
+transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+
+
+.dot-indicator.active {
+
+width: 26px;
+
+background: linear-gradient(90deg, #F5E1A8, #E8C87A);
+
+box-shadow: 0 0 10px rgba(232, 200, 122, 0.55);
+
+}
+
+</style>
+
+</head>
+
+<body class="font-editorial text-[#FDF9F3] selection:bg-[#E8C87A]/30 selection:text-[#FDF9F3]">
+
+
+
+<!-- Atmospheric bokeh orbs -->
+
+<div class="bokeh-layer" aria-hidden="true">
+
+<div class="bokeh-orb w-72 h-72 bg-[#E8C87A] top-10 left-[-40px]"></div>
+
+<div class="bokeh-orb w-80 h-80 bg-[#A61C2E] bottom-10 right-[-60px]" style="animation-delay: -5s;"></div>
+
+<div class="bokeh-orb w-60 h-60 bg-[#F3C4C8] top-1/2 left-1/3" style="animation-delay: -9s; opacity: 0.14;"></div>
+
+</div>
+
+
+
+<!-- Drifting gold stardust & tiny snow particles -->
+
+<div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
+
+
+
+<!-- Double-line champagne gold ornamental border frame -->
+
+<div class="ornate-frame" aria-hidden="true"></div>
+
+
+
+<!-- Vintage corner flourishes -->
+
+<svg class="corner-flourish corner-tl" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2">
+
+<path d="M2 22 C2 10 10 2 22 2" />
+
+<path d="M6 16 C6 10 10 6 16 6" />
+
+<circle cx="9" cy="9" r="1.6" fill="currentColor" />
+
+<path d="M22 2 L30 2 M2 22 L2 30" stroke-linecap="round" />
+
+</svg>
+
+<svg class="corner-flourish corner-tr" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2">
+
+<path d="M2 22 C2 10 10 2 22 2" />
+
+<path d="M6 16 C6 10 10 6 16 6" />
+
+<circle cx="9" cy="9" r="1.6" fill="currentColor" />
+
+<path d="M22 2 L30 2 M2 22 L2 30" stroke-linecap="round" />
+
+</svg>
+
+<svg class="corner-flourish corner-bl" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2">
+
+<path d="M2 22 C2 10 10 2 22 2" />
+
+<path d="M6 16 C6 10 10 6 16 6" />
+
+<circle cx="9" cy="9" r="1.6" fill="currentColor" />
+
+<path d="M22 2 L30 2 M2 22 L2 30" stroke-linecap="round" />
+
+</svg>
+
+<svg class="corner-flourish corner-br" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2">
+
+<path d="M2 22 C2 10 10 2 22 2" />
+
+<path d="M6 16 C6 10 10 6 16 6" />
+
+<circle cx="9" cy="9" r="1.6" fill="currentColor" />
+
+<path d="M22 2 L30 2 M2 22 L2 30" stroke-linecap="round" />
+
+</svg>
+
+
+
+<!-- Crisp top pill navigation dots -->
+
+<nav class="fixed top-7 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 bg-[#2B0408]/65 backdrop-blur-md px-4 py-2 rounded-full border border-[#E8C87A]/35 shadow-lg" aria-label="Gift pages">
+
+<button onclick="goToPage(1)" aria-label="Cover" class="dot-indicator w-2 h-2 rounded-full bg-[#FDF9F3]/35 hover:bg-[#FDF9F3]/75 cursor-pointer" data-dot="1"></button>
+
+<button onclick="goToPage(2)" aria-label="Gifts menu" class="dot-indicator w-2 h-2 rounded-full bg-[#FDF9F3]/35 hover:bg-[#FDF9F3]/75 cursor-pointer" data-dot="2"></button>
+
+<button onclick="goToPage(3)" aria-label="Love letter" class="dot-indicator w-2 h-2 rounded-full bg-[#FDF9F3]/35 hover:bg-[#FDF9F3]/75 cursor-pointer" data-dot="3"></button>
+
+<button onclick="goToPage(4)" aria-label="Memories" class="dot-indicator w-2 h-2 rounded-full bg-[#FDF9F3]/35 hover:bg-[#FDF9F3]/75 cursor-pointer" data-dot="4"></button>
+
+<button onclick="goToPage(5)" aria-label="Flowers" class="dot-indicator w-2 h-2 rounded-full bg-[#FDF9F3]/35 hover:bg-[#FDF9F3]/75 cursor-pointer" data-dot="5"></button>
+
+<button onclick="goToPage(6)" aria-label="Christmas song" class="dot-indicator w-2 h-2 rounded-full bg-[#FDF9F3]/35 hover:bg-[#FDF9F3]/75 cursor-pointer" data-dot="6"></button>
+
+</nav>
+
+
+
+<!-- Toast notification (replaces alert()) -->
+
+<div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300 bg-[#2B0408]/95 border border-[#E8C87A]/60 text-[#FDF9F3] px-5 py-2.5 rounded-full shadow-2xl text-sm tracking-wide">
+
+Updated!
+
+</div>
+
+
+
+<!-- =========================================================
+
+PAGE 1: INTERACTIVE GIFT COVER
+
+========================================================== -->
+
+<section id="page-1" class="page-section active px-8 py-24">
+
+<div class="relative z-10 flex flex-col items-center text-center max-w-2xl mx-auto">
+
+<p class="uppercase tracking-[0.32em] text-[11px] sm:text-xs text-[#E8C87A]/90 mb-3">
+
+A Special Christmas Gift
+
+</p>
+
+
+
+<h1 class="font-script text-5xl sm:text-7xl md:text-8xl text-[#FDF9F3] leading-[1.08] title-glow mb-8 sm:mb-10">
+
+Merry Christmas, My Love!
+
+</h1>
+
+
+
+<!-- Clickable Richly Shaded Red Velvet Gift Box -->
+
+<button
+
+id="openGiftBtn"
+
+onclick="openGiftBox(event)"
+
+aria-label="Tap the gift box to open your surprises"
+
+class="gift-box-btn focus:outline-none relative group mb-8"
+
+>
+
+<!-- Soft luminous golden-rose aura -->
+
+<div class="absolute inset-0 rounded-full bg-[#E8C87A]/22 blur-3xl scale-115 group-hover:bg-[#F3C4C8]/28 transition-all duration-500"></div>
+
+
+
+<svg class="w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 relative z-10 drop-shadow-[0_24px_38px_rgba(0,0,0,0.62)]" viewBox="0 0 260 260" fill="none">
+
+<defs>
+
+<linearGradient id="velvetBody" x1="0" y1="0" x2="1" y2="1">
+
+<stop offset="0%" stop-color="#B01F2E" />
+
+<stop offset="48%" stop-color="#7D101D" />
+
+<stop offset="100%" stop-color="#41060D" />
+
+</linearGradient>
+
+<linearGradient id="velvetLidGrad" x1="0" y1="0" x2="1" y2="1">
+
+<stop offset="0%" stop-color="#CA2B3C" />
+
+<stop offset="55%" stop-color="#8A1221" />
+
+<stop offset="100%" stop-color="#530811" />
+
+</linearGradient>
+
+<linearGradient id="satinCream" x1="0" y1="0" x2="1" y2="1">
+
+<stop offset="0%" stop-color="#FFFDF8" />
+
+<stop offset="52%" stop-color="#F2E2C4" />
+
+<stop offset="100%" stop-color="#CFA968" />
+
+</linearGradient>
+
+<linearGradient id="satinGoldTrim" x1="0" y1="0" x2="0" y2="1">
+
+<stop offset="0%" stop-color="#F5E1A8" />
+
+<stop offset="100%" stop-color="#B8913D" />
+
+</linearGradient>
+
+</defs>
+
+
+
+<!-- Ground shadow -->
+
+<ellipse cx="130" cy="226" rx="84" ry="13" fill="rgba(0,0,0,0.45)" />
+
+
+
+<!-- Box base -->
+
+<rect x="48" y="110" width="164" height="112" rx="10" fill="url(#velvetBody)" stroke="rgba(232,200,122,0.22)" stroke-width="1" />
+
+<path d="M182 110 H202 C207.5 110 212 114.5 212 120 V212 C212 217.5 207.5 222 202 222 H182 V110 Z" fill="rgba(0,0,0,0.22)" />
+
+
+
+<!-- Satin cream & gold vertical ribbon on base -->
+
+<rect x="114" y="110" width="32" height="112" fill="url(#satinCream)" />
+
+<rect x="114" y="110" width="2.5" height="112" fill="url(#satinGoldTrim)" />
+
+<rect x="143.5" y="110" width="2.5" height="112" fill="url(#satinGoldTrim)" />
+
+
+
+<!-- Satin horizontal ribbon on base -->
+
+<rect x="48" y="156" width="164" height="22" fill="url(#satinCream)" opacity="0.96" />
+
+<line x1="48" y1="156" x2="212" y2="156" stroke="#D5B26E" stroke-width="2" />
+
+<line x1="48" y1="178" x2="212" y2="178" stroke="#D5B26E" stroke-width="2" />
+
+
+
+<!-- Animated Gift Lid & Layered Double Bow -->
+
+<g class="gift-lid">
+
+<rect x="38" y="82" width="184" height="34" rx="7" fill="url(#velvetLidGrad)" stroke="rgba(232,200,122,0.28)" stroke-width="1" />
+
+<rect x="38" y="110" width="184" height="7" fill="rgba(0,0,0,0.26)" />
+
+<rect x="113" y="82" width="34" height="34" fill="url(#satinCream)" />
+
+<rect x="113" y="82" width="2.5" height="34" fill="url(#satinGoldTrim)" />
+
+<rect x="144.5" y="82" width="2.5" height="34" fill="url(#satinGoldTrim)" />
+
+
+
+<!-- Outer bow loops -->
+
+<path d="M126 82 C82 18 32 42 58 76 C74 96 108 86 126 82 Z" fill="url(#satinCream)" stroke="#C69C42" stroke-width="1.6" />
+
+<path d="M134 82 C178 18 228 42 202 76 C186 96 152 86 134 82 Z" fill="url(#satinCream)" stroke="#C69C42" stroke-width="1.6" />
+
+<!-- Inner double bow loops -->
+
+<path d="M125 82 C96 42 64 56 80 76 C92 88 114 84 125 82 Z" fill="#FFFDF8" stroke="#D5B26E" stroke-width="1.2" opacity="0.92" />
+
+<path d="M135 82 C164 42 196 56 180 76 C168 88 146 84 135 82 Z" fill="#FFFDF8" stroke="#D5B26E" stroke-width="1.2" opacity="0.92" />
+
+
+
+<!-- Trailing ribbon tails -->
+
+<path d="M120 84 L92 128 L106 122 L114 134 L130 88 Z" fill="url(#satinCream)" stroke="#C69C42" stroke-width="1" />
+
+<path d="M140 84 L168 128 L154 122 L146 134 L130 88 Z" fill="url(#satinCream)" stroke="#C69C42" stroke-width="1" />
+
+
+
+<!-- Plush center knot -->
+
+<ellipse cx="130" cy="82" rx="16" ry="12" fill="#FFFDF8" stroke="#C69C42" stroke-width="1.8" />
+
+<ellipse cx="130" cy="80" rx="10" ry="6" fill="#F5E1A8" opacity="0.45" />
+
+</g>
+
+
+
+<!-- Champagne gold star sparkles -->
+
+<path d="M40 54 L43 63 L52 66 L43 69 L40 78 L37 69 L28 66 L37 63 Z" fill="#F5E1A8" class="twinkle" />
+
+<path d="M222 46 L224.5 53 L231.5 55.5 L224.5 58 L222 65 L219.5 58 L212.5 55.5 L219.5 53 Z" fill="#F3C4C8" class="twinkle twinkle-d1" />
+
+<path d="M226 116 L228 121 L233 123 L228 125 L226 130 L224 125 L219 123 L224 121 Z" fill="#E8C87A" class="twinkle twinkle-d2" />
+
+</svg>
+
+</button>
+
+
+
+<p class="font-editorial italic text-lg sm:text-xl text-[#F5E1A8]/92 tracking-wide pulse-soft">
+
+tap the gift box to open your surprises
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================================================
+
+PAGE 2: "Christmas Gifts for you" MENU
+
+========================================================== -->
+
+<section id="page-2" class="page-section px-8 py-24">
+
+<div class="max-w-4xl w-full mx-auto flex flex-col items-center text-center">
+
+<p class="uppercase tracking-[0.28em] text-[11px] text-[#E8C87A]/85 mb-2">Choose a Surprise</p>
+
+<h2 class="font-script text-5xl sm:text-6xl md:text-7xl text-[#FDF9F3] title-glow mb-12">
+
+Christmas Gifts for you
+
+</h2>
+
+
+
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 w-full max-w-3xl mb-10">
+
+<!-- 1. Message Tile -->
+
+<button onclick="goToPage(3)" class="glass-tile rounded-3xl p-7 flex flex-col items-center cursor-pointer focus:outline-none">
+
+<div class="w-28 h-28 flex items-center justify-center mb-4">
+
+<svg viewBox="0 0 140 112" class="w-full h-full drop-shadow-[0_14px_22px_rgba(0,0,0,0.45)]">
+
+<defs>
+
+<linearGradient id="envCream" x1="0" y1="0" x2="1" y2="1">
+
+<stop offset="0%" stop-color="#FDF9F3" />
+
+<stop offset="100%" stop-color="#E4D0B2" />
+
+</linearGradient>
+
+<radialGradient id="waxSeal" cx="40%" cy="35%" r="65%">
+
+<stop offset="0%" stop-color="#C92A38" />
+
+<stop offset="65%" stop-color="#8A121D" />
+
+<stop offset="100%" stop-color="#52080F" />
+
+</radialGradient>
+
+</defs>
+
+<g transform="rotate(-4 70 56)">
+
+<rect x="10" y="18" width="120" height="78" rx="6" fill="url(#envCream)" stroke="#D5B26E" stroke-width="1.5" />
+
+<!-- Scalloped flap -->
+
+<path d="M12 20 Q40 42 70 62 Q100 42 128 20" fill="#F2E5D0" stroke="#CBB18B" stroke-width="1.4" />
+
+<path d="M12 94 L54 54 M128 94 L86 54" stroke="#D3BD9B" stroke-width="1.2" />
+
+<!-- Embossed heart wax seal -->
+
+<circle cx="70" cy="60" r="15" fill="url(#waxSeal)" stroke="#4E0A12" stroke-width="1.2" />
+
+<circle cx="70" cy="60" r="10.5" fill="none" stroke="#E8C87A" stroke-width="0.9" opacity="0.65" />
+
+<path d="M70 65 C64.5 60.5 63.5 56 66.8 54.8 C68.8 54.2 70 56 70 56 C70 56 71.2 54.2 73.2 54.8 C76.5 56 75.5 60.5 70 65 Z" fill="#FDF9F3" opacity="0.92" />
+
+<!-- Tiny gold shimmer -->
+
+<path d="M108 26 L110 31 L115 33 L110 35 L108 40 L106 35 L101 33 L106 31 Z" fill="#E8C87A" class="twinkle" />
+
+</g>
+
+</svg>
+
+</div>
+
+<span class="font-editorial text-2xl text-[#FDF9F3] tracking-wide mb-1">Message</span>
+
+<span class="text-[11px] uppercase tracking-[0.2em] text-[#E8C87A]/85">Open Letter</span>
+
+</button>
+
+
+
+<!-- 2. Memories Tile -->
+
+<button onclick="goToPage(4)" class="glass-tile rounded-3xl p-7 flex flex-col items-center cursor-pointer focus:outline-none">
+
+<div class="w-28 h-28 flex items-center justify-center mb-4">
+
+<svg viewBox="0 0 130 130" class="w-full h-full drop-shadow-[0_14px_22px_rgba(0,0,0,0.45)]">
+
+<defs>
+
+<radialGradient id="furGrad" cx="45%" cy="35%" r="65%">
+
+<stop offset="0%" stop-color="#C99672" />
+
+<stop offset="100%" stop-color="#8C5938" />
+
+</radialGradient>
+
+<radialGradient id="blushHeart" cx="38%" cy="30%" r="70%">
+
+<stop offset="0%" stop-color="#FBD1D6" />
+
+<stop offset="55%" stop-color="#F098A6" />
+
+<stop offset="100%" stop-color="#D4667B" />
+
+</radialGradient>
+
+</defs>
+
+<!-- Ears -->
+
+<circle cx="40" cy="29" r="14" fill="#9E6A47" />
+
+<circle cx="40" cy="29" r="7" fill="#E3C3A8" />
+
+<circle cx="90" cy="29" r="14" fill="#9E6A47" />
+
+<circle cx="90" cy="29" r="7" fill="#E3C3A8" />
+
+<!-- Legs -->
+
+<ellipse cx="46" cy="109" rx="14" ry="11" fill="#8C5938" />
+
+<ellipse cx="84" cy="109" rx="14" ry="11" fill="#8C5938" />
+
+<!-- Body -->
+
+<ellipse cx="65" cy="87" rx="28" ry="26" fill="url(#furGrad)" />
+
+<!-- Head -->
+
+<ellipse cx="65" cy="48" rx="27" ry="24" fill="url(#furGrad)" />
+
+<!-- Rosy cheeks -->
+
+<ellipse cx="46" cy="54" rx="5.5" ry="3.2" fill="#F3A6B0" opacity="0.65" />
+
+<ellipse cx="84" cy="54" rx="5.5" ry="3.2" fill="#F3A6B0" opacity="0.65" />
+
+<!-- Snout -->
+
+<ellipse cx="65" cy="54" rx="11" ry="8.5" fill="#EDD2BA" />
+
+<!-- Eyes & nose -->
+
+<circle cx="55" cy="44" r="3" fill="#2A1710" />
+
+<circle cx="75" cy="44" r="3" fill="#2A1710" />
+
+<circle cx="56" cy="43" r="1" fill="#FFFFFF" />
+
+<circle cx="76" cy="43" r="1" fill="#FFFFFF" />
+
+<ellipse cx="65" cy="51" rx="4" ry="2.8" fill="#3B2318" />
+
+<path d="M61 56 Q65 60 69 56" stroke="#3B2318" stroke-width="1.6" fill="none" stroke-linecap="round" />
+
+<!-- Blush-pink heart -->
+
+<path d="M65 99 C43 85 41 66 56 64 C62 63 65 69 65 69 C65 69 68 63 74 64 C89 66 87 85 65 99 Z" fill="url(#blushHeart)" stroke="#C7586D" stroke-width="1" />
+
+<!-- Paws -->
+
+<ellipse cx="43" cy="80" rx="10" ry="8" transform="rotate(-22 43 80)" fill="#B57F59" />
+
+<ellipse cx="87" cy="80" rx="10" ry="8" transform="rotate(22 87 80)" fill="#B57F59" />
+
+</svg>
+
+</div>
+
+<span class="font-editorial text-2xl text-[#FDF9F3] tracking-wide mb-1">Memories</span>
+
+<span class="text-[11px] uppercase tracking-[0.2em] text-[#E8C87A]/85">See Photos</span>
+
+</button>
+
+
+
+<!-- 3. Flowers Tile (Miniature Lush Bouquet) -->
+
+<button onclick="goToPage(5)" class="glass-tile rounded-3xl p-7 flex flex-col items-center cursor-pointer focus:outline-none">
+
+<div class="w-28 h-28 flex items-center justify-center mb-4">
+
+<svg viewBox="0 0 140 150" class="w-full h-full drop-shadow-[0_14px_22px_rgba(0,0,0,0.45)]">
+
+<defs>
+
+<radialGradient id="miniRose1" cx="40%" cy="35%" r="65%">
+
+<stop offset="0%" stop-color="#E64A57" />
+
+<stop offset="55%" stop-color="#A81826" />
+
+<stop offset="100%" stop-color="#4A070F" />
+
+</radialGradient>
+
+<radialGradient id="miniRose2" cx="40%" cy="35%" r="65%">
+
+<stop offset="0%" stop-color="#C92A38" />
+
+<stop offset="60%" stop-color="#7D0E1B" />
+
+<stop offset="100%" stop-color="#3B040B" />
+
+</radialGradient>
+
+</defs>
+
+<!-- Lace collar -->
+
+<path d="M36 56 Q70 28 104 56 L84 118 L56 118 Z" fill="#FDF9F3" opacity="0.88" />
+
+<!-- Leaves -->
+
+<ellipse cx="44" cy="48" rx="14" ry="7" transform="rotate(-38 44 48)" fill="#2D5A3D" />
+
+<ellipse cx="96" cy="48" rx="14" ry="7" transform="rotate(38 96 48)" fill="#2D5A3D" />
+
+<!-- Layered mini garden roses -->
+
+<circle cx="52" cy="46" r="14" fill="url(#miniRose2)" />
+
+<circle cx="88" cy="46" r="14" fill="url(#miniRose2)" />
+
+<circle cx="70" cy="36" r="15" fill="url(#miniRose1)" />
+
+<circle cx="62" cy="54" r="13" fill="url(#miniRose1)" />
+
+<circle cx="79" cy="54" r="13" fill="url(#miniRose2)" />
+
+<!-- Tiny petals -->
+
+<path d="M65 36 Q70 29 75 36 Q70 42 65 36" stroke="#F8A5AE" stroke-width="1.2" fill="none" opacity="0.7" />
+
+<!-- Pleated cream wrap -->
+
+<polygon points="34,58 70,76 106,58 82,134 58,134" fill="#F2E2C9" stroke="#CBB088" stroke-width="1.2" />
+
+<polygon points="34,58 70,76 66,134 58,134" fill="#E3CEAE" />
+
+<!-- Crimson satin ribbon -->
+
+<rect x="55" y="100" width="30" height="8" rx="3" fill="#9E1624" />
+
+<path d="M67 104 C48 92 44 114 62 108 Z" fill="#C92A38" />
+
+<path d="M73 104 C92 92 96 114 78 108 Z" fill="#C92A38" />
+
+<path d="M66 107 L56 130 L62 127 L68 109 Z" fill="#7D0E1B" />
+
+<path d="M74 107 L84 130 L78 127 L72 109 Z" fill="#7D0E1B" />
+
+</svg>
+
+</div>
+
+<span class="font-editorial text-2xl text-[#FDF9F3] tracking-wide mb-1">Flowers</span>
+
+<span class="text-[11px] uppercase tracking-[0.2em] text-[#E8C87A]/85">View Bouquet</span>
+
+</button>
+
+</div>
+
+
+
+<button
+
+onclick="goToPage(6)"
+
+class="font-editorial italic text-base text-[#F5E1A8] hover:text-[#FDF9F3] transition-colors underline underline-offset-4 decoration-[#E8C87A]/50 mb-8 cursor-pointer"
+
+>
+
+Wait, there's a Christmas song for you too →
+
+</button>
+
+
+
+<button onclick="goToPage(1)" class="btn-ghost-gold px-6 py-2.5 rounded-full text-sm cursor-pointer">
+
+← Back to Gift Box
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================================================
+
+PAGE 3: HEARTFELT LOVE LETTER
+
+========================================================== -->
+
+<section id="page-3" class="page-section px-8 py-24">
+
+<div class="max-w-2xl w-full mx-auto flex flex-col items-center">
+
+<div class="relative w-full my-6">
+
+<!-- Layered tilted cream cotton sheet underneath -->
+
+<div class="letter-back absolute inset-0 rounded-xl shadow-xl"></div>
+
+
+
+<!-- Front Letter Card -->
+
+<div class="letter-front relative text-[#3B1514] rounded-xl px-7 sm:px-12 py-10 sm:py-12">
+
+<!-- Glossy red-and-gold plaid satin bow top-right -->
+
+<svg class="absolute -top-7 -right-5 sm:-top-9 sm:-right-7 w-20 sm:w-24 h-20 sm:h-24 drop-shadow-lg pointer-events-none" viewBox="0 0 110 110">
+
+<defs>
+
+<pattern id="plaidLuxe" width="12" height="12" patternUnits="userSpaceOnUse">
+
+<rect width="12" height="12" fill="#9E1624" />
+
+<rect x="0" y="0" width="4" height="12" fill="#5E0912" opacity="0.7" />
+
+<rect x="0" y="0" width="12" height="4" fill="#5E0912" opacity="0.7" />
+
+<line x1="8" y1="0" x2="8" y2="12" stroke="#E8C87A" stroke-width="1" opacity="0.85" />
+
+<line x1="0" y1="8" x2="12" y2="8" stroke="#E8C87A" stroke-width="1" opacity="0.85" />
+
+</pattern>
+
+</defs>
+
+<g transform="rotate(18 55 55)">
+
+<path d="M52 46 C22 14 6 38 30 56 C40 62 50 54 52 46 Z" fill="url(#plaidLuxe)" stroke="#52080F" stroke-width="1" />
+
+<path d="M58 46 C88 14 104 38 80 56 C70 62 60 54 58 46 Z" fill="url(#plaidLuxe)" stroke="#52080F" stroke-width="1" />
+
+<path d="M48 54 L28 96 L42 90 L52 60 Z" fill="url(#plaidLuxe)" />
+
+<path d="M62 54 L82 96 L68 90 L58 60 Z" fill="url(#plaidLuxe)" />
+
+<ellipse cx="55" cy="49" rx="10" ry="8" fill="url(#plaidLuxe)" stroke="#E8C87A" stroke-width="1" />
+
+</g>
+
+</svg>
+
+
+
+<h2 class="font-script text-4xl sm:text-5xl text-[#7D101D] text-center mb-6">
+
+Merry Christmas, Love!
+
+</h2>
+
+
+
+<div
+
+contenteditable="true"
+
+spellcheck="false"
+
+aria-label="Editable love letter"
+
+class="font-editorial text-base sm:text-lg leading-[1.9] text-[#3F1915] text-left max-w-lg mx-auto outline-none focus:ring-2 focus:ring-[#E8C87A]/40 rounded-lg p-2 space-y-4"
+
+>
+
+<p>Merry Christmas, love!</p>
+
+<p>Ang saya lang talaga ng puso ko ngayon na okay na tayo and we’re ending the year with smiles instead of tampuhan. Kahit malayo tayo sa isa’t isa ngayong Pasko, I honestly can’t think of a better Christmas gift than us being completely okay, laughing together on call again, and knowing na kahit may distance at may mga pagsubok minsan, we always find our way back to each other.</p>
+
+<p>Thank you so much for always being so patient with me, for understanding me even when I’m being stubborn, and for never giving up on us. Looking back at everything we’ve been through this year, the good days, the stressful days, the random late-night calls, the "I miss you" messages, and even the little fight we just got past, mas lalo ko lang na-realize kung gaano ako ka-lucky na ikaw yung kasama ko sa lahat ng 'yun. Kahit screen lang yung pagitan natin ngayon, you still manage to make the hard days feel lighter and the happy days feel ten times better.</p>
+
+<p>I promise to keep loving you better, to listen more, to communicate better, and to keep choosing you every single day, not just when it’s easy, pero lalo na kapag nakaka-miss at challenging.</p>
+
+<p>Thank you for being my safe space, my best friend, and my favorite person in the whole world, kahit miles apart. I’m so proud of us, of how strong we are, and how far we’ve come. Let’s enjoy, eat lots of good food, and celebrate the love we have.</p>
+
+<p>Merry Christmas, mahal ko! Sending you the biggest virtual hug and kisses. I love you so, so much!</p>
+
+</div>
+
+
+
+<div class="flex items-center justify-center gap-3 mt-6 text-[#C69C42]">
+
+<span class="h-px w-14 bg-[#C69C42]/45"></span>
+
+<span class="text-sm">✦</span>
+
+<span class="h-px w-14 bg-[#C69C42]/45"></span>
+
+</div>
+
+
+
+<!-- Cute festive kitten sticker peeking bottom-left -->
+
+<svg class="absolute -bottom-6 -left-4 sm:-bottom-7 sm:-left-6 w-16 sm:w-20 h-16 sm:h-20 drop-shadow-lg pointer-events-none" viewBox="0 0 100 100">
+
+<polygon points="24,42 30,20 46,36" fill="#C9BEB1" />
+
+<polygon points="76,42 70,20 54,36" fill="#C9BEB1" />
+
+<path d="M28 36 C34 10 66 10 74 36 Z" fill="#B81D2B" />
+
+<rect x="25" y="33" width="52" height="9" rx="4.5" fill="#FDF9F3" />
+
+<circle cx="76" cy="24" r="6" fill="#FDF9F3" />
+
+<ellipse cx="50" cy="58" rx="28" ry="23" fill="#EAE2D8" />
+
+<circle cx="40" cy="55" r="3.2" fill="#2A1B16" />
+
+<circle cx="60" cy="55" r="3.2" fill="#2A1B16" />
+
+<circle cx="41" cy="54" r="1.1" fill="#FFF" />
+
+<circle cx="61" cy="54" r="1.1" fill="#FFF" />
+
+<ellipse cx="33" cy="63" rx="4.5" ry="2.5" fill="#E89393" opacity="0.72" />
+
+<ellipse cx="67" cy="63" rx="4.5" ry="2.5" fill="#E89393" opacity="0.72" />
+
+<polygon points="48,61 52,61 50,64" fill="#D47474" />
+
+<path d="M46 65 Q50 69 54 65" stroke="#5E4940" stroke-width="1.4" fill="none" stroke-linecap="round" />
+
+<path d="M29 74 Q50 83 71 74 L68 83 Q50 91 32 83 Z" fill="#9E1624" />
+
+</svg>
+
+</div>
+
+</div>
+
+
+
+<p class="text-xs italic text-[#FDF9F3]/55 mt-3 mb-7">
+
+Tip: Tap the letter text anytime to edit and personalize it.
+
+</p>
+
+
+
+<div class="flex flex-wrap items-center justify-center gap-4">
+
+<button onclick="goToPage(2)" class="btn-ghost-gold px-6 py-2.5 rounded-full text-sm cursor-pointer">
+
+← Back to Gifts
+
+</button>
+
+<button onclick="goToPage(4)" class="btn-luxe-gold px-7 py-2.5 rounded-full text-sm font-semibold cursor-pointer">
+
+Next →
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================================================
+
+PAGE 4: MEMORIES (CLEAN BLANK POLAROIDS)
+
+========================================================== -->
+
+<section id="page-4" class="page-section px-8 py-24 overflow-hidden">
+
+<!-- Glowing arched warm-white fairy lights -->
+
+<svg class="absolute top-12 sm:top-14 left-0 w-full h-24 pointer-events-none" viewBox="0 0 1200 100" preserveAspectRatio="none">
+
+<path d="M-20,10 Q300,76 600,22 T1220,18" fill="none" stroke="rgba(232,200,122,0.35)" stroke-width="1.8" />
+
+<circle cx="110" cy="36" r="4.5" fill="#FFF3D1" class="fairy-bulb" />
+
+<circle cx="235" cy="48" r="4" fill="#FFE6A3" class="fairy-bulb fairy-alt" />
+
+<circle cx="360" cy="49" r="4.5" fill="#FFF3D1" class="fairy-bulb" />
+
+<circle cx="485" cy="39" r="4" fill="#FFE6A3" class="fairy-bulb fairy-alt" />
+
+<circle cx="605" cy="23" r="4.5" fill="#FFF3D1" class="fairy-bulb" />
+
+<circle cx="735" cy="18" r="4" fill="#FFE6A3" class="fairy-bulb fairy-alt" />
+
+<circle cx="860" cy="26" r="4.5" fill="#FFF3D1" class="fairy-bulb" />
+
+<circle cx="985" cy="34" r="4" fill="#FFE6A3" class="fairy-bulb fairy-alt" />
+
+<circle cx="1100" cy="28" r="4.5" fill="#FFF3D1" class="fairy-bulb" />
+
+</svg>
+
+
+
+<div class="max-w-5xl w-full mx-auto flex flex-col items-center text-center mt-8">
+
+<h2 class="font-script text-5xl sm:text-6xl md:text-7xl text-[#FDF9F3] title-glow mb-12">
+
+Merry Christmas!
+
+</h2>
+
+
+
+<!-- Three overlapping gently angled Polaroids (COMPLETELY BLANK white bottom borders) -->
+
+<div class="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-4 md:gap-7 mb-10 w-full">
+
+<label class="polaroid w-64 sm:w-56 md:w-64 cursor-pointer group" style="transform: rotate(-5.5deg);">
+
+<span class="tape-strip"></span>
+
+<div class="aspect-square w-full overflow-hidden bg-[#5A0A12] rounded-[2px] relative">
+
+<img
+
+id="photo-1"
+
+src="1.jpeg"
+
+alt="Memory 1"
+
+class="w-full h-full object-cover"
+
+/>
+
+<div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-xs text-[#FDF9F3] tracking-wide">
+
+Even in the quietest moments, loving you is the easiest thing I’ve ever known
+</div>
+
+</div>
+
+</label>
+
+
+
+<label class="polaroid w-64 sm:w-56 md:w-64 cursor-pointer group sm:translate-y-4" style="transform: rotate(2.5deg);">
+
+<span class="tape-strip gold-tape"></span>
+
+<div class="aspect-square w-full overflow-hidden bg-[#2B0408] rounded-[2px] relative">
+
+<img
+
+id="photo-2"
+
+src="2.jpeg"
+
+alt="Memory 2"
+
+class="w-full h-full object-cover"
+
+/>
+
+<div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-xs text-[#FDF9F3] tracking-wide">
+
+Out of every ordinary day, my favorite ones are always the ones where you’re in them
+</div>
+
+</div>
+
+</label>
+
+
+
+<label class="polaroid w-64 sm:w-56 md:w-64 cursor-pointer group" style="transform: rotate(-3.5deg);">
+
+<span class="tape-strip"></span>
+
+<div class="aspect-square w-full overflow-hidden bg-[#2B0408] rounded-[2px] relative">
+
+<img
+
+id="photo-3"
+
+src="3.jpeg"
+
+alt="Memory 3"
+
+class="w-full h-full object-cover"
+
+/>
+
+<div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-xs text-[#FDF9F3] tracking-wide">
+
+Thank you for the calm in my chaos, the warmth in my winters, and the home I never had to search for
+
+</div>
+
+</div>
+
+
+</label>
+
+</div>
+
+
+
+<p class="text-xs italic text-[#FDF9F3]/55 mb-8">
+
+I love you
+
+</p>
+
+
+
+<div class="flex flex-wrap items-center justify-center gap-4">
+
+<button onclick="goToPage(2)" class="btn-ghost-gold px-6 py-2.5 rounded-full text-sm cursor-pointer">
+
+← Back to Gifts
+
+</button>
+
+<button onclick="goToPage(5)" class="btn-luxe-gold px-7 py-2.5 rounded-full text-sm font-semibold cursor-pointer">
+
+Next →
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================================================
+
+PAGE 5: UPGRADED LUSH LUXURY ROSE BOUQUET
+
+========================================================== -->
+<style>
+  @keyframes petalFall {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+    }
+    15% {
+      opacity: 0.95;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--drift-x, 36px), var(--fall-y, 230px), 0) rotate(var(--spin, 210deg)) scale(0.95);
+    }
+  }
+
+  .falling-petal {
+    position: absolute;
+    width: 14px;
+    height: 18px;
+    border-radius: 75% 25% 70% 30% / 65% 35% 65% 35%;
+    background: radial-gradient(circle at 30% 25%, #f58a96 0%, #b51b2c 62%, #620812 100%);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    animation: petalFall var(--duration, 2400ms) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    will-change: transform, opacity;
+  }
+</style>
+
+<section id="page-5" class="page-section px-8 py-24">
+
+<div class="max-w-2xl w-full mx-auto flex flex-col items-center text-center">
+
+<h2 class="font-script text-5xl sm:text-6xl text-[#FDF9F3] title-glow mb-4">
+
+sending you christmas flowers
+
+</h2>
+
+
+
+<!-- High-Detail Botanical Luxury Rose Bouquet SVG -->
+
+<div class="relative w-72 sm:w-88 md:w-96 h-80 sm:h-96 flex items-center justify-center my-2">
+
+<!-- Soft warm spotlight halo behind bouquet -->
+
+<div class="absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(245,225,168,0.22)_0%,rgba(243,196,200,0.1)_45%,transparent_72%)] blur-xl pointer-events-none"></div>
+
+
+
+<!-- Twinkling champagne-gold four-point star sparkles -->
+
+<svg class="absolute top-6 right-5 w-10 h-10 text-[#F5E1A8] twinkle" viewBox="0 0 40 40" fill="currentColor">
+
+<path d="M20 2 L23 16.8 L38 20 L23 23.2 L20 38 L17 23.2 L2 20 L17 16.8 Z" />
+
+</svg>
+
+<svg class="absolute bottom-20 left-3 w-8 h-8 text-[#E8C87A] twinkle twinkle-d1" viewBox="0 0 40 40" fill="currentColor">
+
+<path d="M20 2 L23 16.8 L38 20 L23 23.2 L20 38 L17 23.2 L2 20 L17 16.8 Z" />
+
+</svg>
+
+<svg class="absolute top-16 left-8 w-5 h-5 text-[#F3C4C8] twinkle twinkle-d2" viewBox="0 0 40 40" fill="currentColor">
+
+<path d="M20 2 L23 16.8 L38 20 L23 23.2 L20 38 L17 23.2 L2 20 L17 16.8 Z" />
+
+</svg>
+
+
+
+<svg id="luxeBouquetSvg" viewBox="0 0 360 400" class="w-full h-full relative z-10 drop-shadow-[0_26px_42px_rgba(0,0,0,0.58)]">
+
+
+<defs>
+
+<!-- Rose radial velvet gradients -->
+
+<radialGradient id="roseCrimson" cx="42%" cy="35%" r="65%">
+
+<stop offset="0%" stop-color="#E64654" />
+
+<stop offset="48%" stop-color="#A81625" />
+
+<stop offset="82%" stop-color="#690A14" />
+
+<stop offset="100%" stop-color="#3B040A" />
+
+</radialGradient>
+
+<radialGradient id="roseBurgundy" cx="40%" cy="36%" r="66%">
+
+<stop offset="0%" stop-color="#B82534" />
+
+<stop offset="52%" stop-color="#780D18" />
+
+<stop offset="88%" stop-color="#45050C" />
+
+<stop offset="100%" stop-color="#290206" />
+
+</radialGradient>
+
+<radialGradient id="roseVelvet" cx="44%" cy="32%" r="66%">
+
+<stop offset="0%" stop-color="#F26370" />
+
+<stop offset="46%" stop-color="#C01F30" />
+
+<stop offset="84%" stop-color="#7A0E1A" />
+
+<stop offset="100%" stop-color="#45060D" />
+
+</radialGradient>
+
+<radialGradient id="roseBlush" cx="42%" cy="34%" r="65%">
+
+<stop offset="0%" stop-color="#FFF0F2" />
+
+<stop offset="50%" stop-color="#F4B6BF" />
+
+<stop offset="86%" stop-color="#D47486" />
+
+<stop offset="100%" stop-color="#9E3F53" />
+
+</radialGradient>
+
+
+
+<!-- Foliage gradients -->
+
+<linearGradient id="leafEmerald" x1="0" y1="0" x2="1" y2="1">
+
+<stop offset="0%" stop-color="#3F7A52" />
+
+<stop offset="100%" stop-color="#193A24" />
+
+</linearGradient>
+
+<linearGradient id="leafEucalyptus" x1="0" y1="0" x2="1" y2="1">
+
+<stop offset="0%" stop-color="#7CA08D" />
+
+<stop offset="100%" stop-color="#3E6150" />
+
+</linearGradient>
+
+
+
+<!-- Artisanal kraft/cream wrapping paper gradients -->
+
+<linearGradient id="wrapBack" x1="0" y1="0" x2="0" y2="1">
+
+<stop offset="0%" stop-color="#F8EFE2" />
+
+<stop offset="100%" stop-color="#DCC7A8" />
+
+</linearGradient>
+
+<linearGradient id="wrapLeft" x1="0" y1="0" x2="1" y2="1">
+
+<stop offset="0%" stop-color="#EBD8BC" />
+
+<stop offset="100%" stop-color="#C8AC85" />
+
+</linearGradient>
+
+<linearGradient id="wrapRight" x1="1" y1="0" x2="0" y2="1">
+
+<stop offset="0%" stop-color="#F8EFE0" />
+
+<stop offset="100%" stop-color="#D7BE9A" />
+
+</linearGradient>
+
+<linearGradient id="wrapCenter" x1="0" y1="0" x2="0" y2="1">
+
+<stop offset="0%" stop-color="#F3E5D0" />
+
+<stop offset="100%" stop-color="#CAAE87" />
+
+</linearGradient>
+
+
+
+<!-- Crimson satin ribbon gradient -->
+
+<linearGradient id="ribbonSatin" x1="0" y1="0" x2="1" y2="1">
+
+<stop offset="0%" stop-color="#DB3747" />
+
+<stop offset="48%" stop-color="#9E1624" />
+
+<stop offset="100%" stop-color="#580811" />
+
+</linearGradient>
+
+</defs>
+
+
+
+<!-- 1. Back Artisanal Wrapping Paper Wings -->
+
+<path d="M58 148 Q105 56 180 68 Q255 56 302 148 L224 274 L136 274 Z" fill="url(#wrapBack)" stroke="#C6AB86" stroke-width="1.3" />
+
+<path d="M44 166 Q94 98 158 118 L142 268 L112 260 Z" fill="#EAD6B9" stroke="#C6AB86" stroke-width="1" />
+
+<path d="M316 166 Q266 98 202 118 L218 268 L248 260 Z" fill="#F6EBDC" stroke="#C6AB86" stroke-width="1" />
+
+
+
+<!-- 2. Delicate Cream Lace / Tissue Inner Collar -->
+
+<path d="M78 142 Q96 108 122 112 Q144 82 180 90 Q216 82 238 112 Q264 108 282 142 L226 248 L134 248 Z"
+
+fill="#FDF9F3" opacity="0.92" stroke="#E6D8C5" stroke-width="1.2" stroke-dasharray="4 2" />
+
+
+
+<!-- 3. Eucalyptus & Emerald Rose Foliage with fine veining -->
+
+<g id="foliageLayer"></g>
+
+
+
+<!-- 4. Multi-petaled Garden Roses & Blush Rosebuds (populated via JS for crisp layering) -->
+
+<g id="rosesLayer"></g>
+
+
+
+<!-- 5. Organic Baby's Breath (Gypsophila) ivory clusters -->
+
+<g id="babysBreathLayer"></g>
+
+
+
+<!-- 6. Front Pleated Overlapping Wrapping Paper Folds -->
+
+<path d="M68 176 L180 232 L148 362 L124 358 Z" fill="url(#wrapLeft)" stroke="#C0A27A" stroke-width="1.2" />
+
+<path d="M292 176 L180 232 L212 362 L236 358 Z" fill="url(#wrapRight)" stroke="#C0A27A" stroke-width="1.2" />
+
+<path d="M98 200 L180 244 L262 200 L226 364 L134 364 Z" fill="url(#wrapCenter)" stroke="#BFA179" stroke-width="1.3" />
+
+<!-- Soft interior shadow beneath upper collar fold -->
+
+<path d="M98 200 L180 244 L262 200 L254 216 L180 256 L106 216 Z" fill="rgba(78, 10, 18, 0.14)" />
+
+<!-- Vertical paper fold creases -->
+
+<line x1="180" y1="244" x2="180" y2="364" stroke="rgba(160,126,84,0.35)" stroke-width="1.2" />
+
+<line x1="138" y1="224" x2="156" y2="364" stroke="rgba(160,126,84,0.22)" stroke-width="1" />
+
+<line x1="222" y1="224" x2="204" y2="364" stroke="rgba(160,126,84,0.22)" stroke-width="1" />
+
+
+
+<!-- 7. Plush Crimson Satin Ribbon Bow & Trailing Forked Tails -->
+
+<g>
+
+<!-- Waistband -->
+
+<rect x="140" y="258" width="80" height="18" rx="6" fill="url(#ribbonSatin)" stroke="#52080F" stroke-width="1" />
+
+<!-- Forked trailing tails -->
+
+<path d="M170 274 L136 354 L152 344 L162 358 L178 278 Z" fill="url(#ribbonSatin)" />
+
+<path d="M190 274 L224 354 L208 344 L198 358 L182 278 Z" fill="url(#ribbonSatin)" />
+
+<!-- Dimensional bow loops -->
+
+<path d="M176 266 C126 226 108 284 166 274 Z" fill="url(#ribbonSatin)" stroke="#5A0912" stroke-width="1" />
+
+<path d="M184 266 C234 226 252 284 194 274 Z" fill="url(#ribbonSatin)" stroke="#5A0912" stroke-width="1" />
+
+<!-- Satin sheen highlights on loops -->
+
+<path d="M164 258 C136 244 128 264 148 268" stroke="#F8A5AE" stroke-width="2" fill="none" opacity="0.45" stroke-linecap="round" />
+
+<path d="M196 258 C224 244 232 264 212 268" stroke="#F8A5AE" stroke-width="2" fill="none" opacity="0.45" stroke-linecap="round" />
+
+<!-- Center knot -->
+
+<ellipse cx="180" cy="267" rx="12" ry="10" fill="url(#ribbonSatin)" stroke="#52080F" stroke-width="1" />
+
+<ellipse cx="180" cy="264" rx="7" ry="3.5" fill="#F8A5AE" opacity="0.32" />
+
+</g>
+
+</svg>
+
+<div id="petalBurstLayer" class="absolute inset-0 overflow-visible pointer-events-none z-20"></div>
+
+</div>
+
+
+
+<p class="font-editorial italic text-lg sm:text-xl text-[#F5E1A8]/92 mb-8 max-w-md">
+
+If I could, I'd give you these in person.
+
+</p>
+
+
+
+<div class="flex flex-wrap items-center justify-center gap-4">
+
+<button onclick="goToPage(2)" class="btn-ghost-gold px-6 py-2.5 rounded-full text-sm cursor-pointer">
+
+← Back to Gifts
+
+</button>
+
+<button onclick="goToPage(6)" class="btn-luxe-gold px-7 py-2.5 rounded-full text-sm font-semibold cursor-pointer">
+
+Next →
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     PAGE 6: CHRISTMAS SONG
+     ========================================================== -->
+<section id="page-6" class="page-section px-8 py-24">
+  <div class="max-w-3xl w-full mx-auto flex flex-col items-center text-center">
+    <!-- Mixed editorial heading -->
+    <div class="mb-9">
+      <h2 class="font-editorial uppercase text-4xl sm:text-5xl md:text-6xl tracking-[0.22em] text-[#FDF9F3] leading-none">
+        Christmas
+      </h2>
+      <p class="font-script text-5xl sm:text-6xl md:text-7xl text-[#FDF9F3] -mt-4 sm:-mt-5 title-glow">
+        song for you
+      </p>
+    </div>
+
+   <!-- Cream Frame + Top-Right Gingham Bow + Bottom-Left Vinyl -->
+<div class="relative w-full max-w-xl mx-auto mb-7">
+  <!-- Red-and-white gingham satin bow peeking at top-right -->
+  <svg class="absolute -top-7 -right-6 sm:-top-9 sm:-right-8 w-24 h-24 sm:w-28 sm:h-28 z-30 drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)] pointer-events-none" viewBox="0 0 120 120">
+    <defs>
+      <pattern id="ginghamBow" width="10" height="10" patternUnits="userSpaceOnUse">
+        <rect width="10" height="10" fill="#FDF9F3" />
+        <rect width="5" height="10" fill="#9E1B24" fill-opacity="0.72" />
+        <rect width="10" height="5" fill="#9E1B24" fill-opacity="0.72" />
+        <rect width="5" height="5" fill="#6E0D15" fill-opacity="0.9" />
+      </pattern>
+    </defs>
+    <g transform="rotate(14 60 60)">
+      <path d="M56 54 C20 18 6 48 34 66 C44 72 54 62 56 54 Z" fill="url(#ginghamBow)" stroke="#5A0A12" stroke-width="1.2" />
+      <path d="M64 54 C100 18 114 48 86 66 C76 72 66 62 64 54 Z" fill="url(#ginghamBow)" stroke="#5A0A12" stroke-width="1.2" />
+      <path d="M52 62 L24 106 L40 99 L58 68 Z" fill="url(#ginghamBow)" stroke="#5A0A12" stroke-width="1" />
+      <path d="M68 62 L96 106 L80 99 L62 68 Z" fill="url(#ginghamBow)" stroke="#5A0A12" stroke-width="1" />
+      <ellipse cx="60" cy="58" rx="10" ry="8" fill="url(#ginghamBow)" stroke="#5A0A12" stroke-width="1.2" />
+    </g>
+  </svg>
+
+  <!-- Vinyl locked to the bottom-left corner (in front of cream border, clear of video) -->
+  <div
+    class="w-28 h-28 sm:w-36 sm:h-36 z-30 drop-shadow-[0_18px_30px_rgba(0,0,0,0.68)] pointer-events-none"
+    style="position: absolute; left: -52px; bottom: -22px;"
+  >
+    <div class="vinyl-spin w-full h-full">
+      <svg viewBox="0 0 120 120" class="w-full h-full">
+        <circle cx="60" cy="60" r="56" fill="#0F0F10" />
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#28282A" stroke-width="1.2" />
+        <circle cx="60" cy="60" r="43" fill="none" stroke="#202022" stroke-width="1.2" />
+        <circle cx="60" cy="60" r="36" fill="none" stroke="#2C2C2E" stroke-width="1.2" />
+        <circle cx="60" cy="60" r="29" fill="none" stroke="#1E1E20" stroke-width="1" />
+        <circle cx="60" cy="60" r="21" fill="#6B111C" stroke="#E8C87A" stroke-width="1.2" />
+        <circle cx="60" cy="60" r="14" fill="#3B070D" />
+        <circle cx="60" cy="60" r="4.5" fill="#FDF9F3" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Cream Video Frame -->
+  <div class="bg-[#FDF9F3] p-4 sm:p-5 rounded-2xl shadow-[0_26px_60px_rgba(0,0,0,0.6)] relative z-20 border border-[#E8C87A]/30">
+    <div class="rounded-lg overflow-hidden aspect-video bg-black">
+      <iframe
+        id="songIframe"
+        src="https://www.youtube-nocookie.com/embed/7V8bA64sOjA?rel=0"
+        class="w-full h-full"
+        title="Christmas song for you"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+
+
+    <!-- Romantic caption underneath (matches screenshot) -->
+    <p class="font-editorial italic text-lg text-base sm:text-lg leading-relaxed text-[#FDF9F3]/92 mb-8 max-w-xl">
+      “Sa dinami-dami ng tao sa mundo, nahanap kita.”
+    </p>
+
+<a
+  href="https://youtu.be/FPz9GSC5QlM"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="mt-3 inline-block text-xs text-[#F5E1A8]/80 underline underline-offset-4 hover:text-[#FDF9F3]"
+>
+  Can’t play? Open “Nahanap Kita” on YouTube ↗
+</a> 
+
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <button onclick="goToPage(2)" class="btn-ghost-gold px-6 py-2.5 rounded-full text-sm cursor-pointer">
+        ← Back to Gifts
+      </button>
+      <button onclick="goToPage(1)" class="btn-luxe-gold px-7 py-2.5 rounded-full text-sm font-semibold cursor-pointer">
+        Back to Start ↺
+      </button>
+    </div>
+  </div>
+</section>
+
+
+
+<script>
+
+let currentPage = 1;
+
+
+
+/**
+
+* Sparkle burst micro-animation when opening the gift box
+
+*/
+
+function spawnSparkleBurst(originEl) {
+
+const rect = originEl.getBoundingClientRect();
+
+const cx = rect.left + rect.width / 2;
+
+const cy = rect.top + rect.height / 2;
+
+const symbols = ['✦', '✧', '•', '✦'];
+
+
+
+for (let i = 0; i < 16; i++) {
+
+const spark = document.createElement('span');
+
+const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.25;
+
+const dist = 75 + Math.random() * 90;
+
+spark.className = 'burst-spark';
+
+spark.textContent = symbols[i % symbols.length];
+
+spark.style.left = `${cx}px`;
+
+spark.style.top = `${cy}px`;
+
+spark.style.fontSize = `${12 + Math.random() * 14}px`;
+
+spark.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+
+spark.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+
+document.body.appendChild(spark);
+
+setTimeout(() => spark.remove(), 760);
+
+}
+
+}
+
+
+
+function openGiftBox() {
+
+const btn = document.getElementById('openGiftBtn');
+
+if (btn) {
+
+btn.classList.add('opening');
+
+spawnSparkleBurst(btn);
+
+setTimeout(() => {
+
+goToPage(2);
+
+setTimeout(() => btn.classList.remove('opening'), 450);
+
+}, 460);
+
+} else {
+
+goToPage(2);
+
+}
+
+}
+
+
+
+/**
+
+* Smooth fade + scale navigation between the 6 pages
+
+*/
+
+function goToPage(targetPage) {
+
+if (targetPage === currentPage) return;
+
+const currentEl = document.getElementById(`page-${currentPage}`);
+
+const targetEl = document.getElementById(`page-${targetPage}`);
+
+if (!currentEl || !targetEl) return;
+
+
+
+currentEl.style.opacity = '0';
+
+currentEl.style.transform = 'translateY(-14px) scale(0.975)';
+
+
+
+setTimeout(() => {
+
+currentEl.classList.remove('active');
+
+currentEl.style.opacity = '';
+
+currentEl.style.transform = '';
+
+
+
+targetEl.classList.add('entering');
+
+void targetEl.offsetWidth;
+
+targetEl.classList.remove('entering');
+
+targetEl.classList.add('active');
+
+
+
+currentPage = targetPage;
+
+updateProgressDots(targetPage);
+
+window.scrollTo({ top: 0, behavior: 'smooth' });
+
+}, 280);
+
+}
+
+
+
+function updateProgressDots(pageNum) {
+
+document.querySelectorAll('[data-dot]').forEach((dot) => {
+
+dot.classList.toggle('active', Number(dot.dataset.dot) === pageNum);
+
+});
+
+}
+
+
+
+/**
+
+* Build falling champagne-gold stardust & tiny snow particles
+
+*/
+
+function createStardust() {
+
+const layer = document.getElementById('snowLayer');
+
+if (!layer) return;
+
+const glyphs = ['✦', '•', '✧', '·'];
+
+for (let i = 0; i < 32; i++) {
+
+const p = document.createElement('span');
+
+const isGold = i % 2 === 0;
+
+p.className = 'stardust';
+
+p.textContent = glyphs[i % glyphs.length];
+
+p.style.color = isGold ? 'rgba(245, 225, 168, 0.58)' : 'rgba(253, 249, 243, 0.45)';
+
+p.style.left = `${Math.random() * 100}%`;
+
+p.style.fontSize = `${7 + Math.random() * 10}px`;
+
+p.style.animationDuration = `${11 + Math.random() * 15}s`;
+
+p.style.animationDelay = `${Math.random() * 12}s`;
+
+layer.appendChild(p);
+
+}
+
+}
+
+
+
+/**
+
+* Procedurally render the lush, multi-layered botanical luxury rose bouquet
+
+*/
+
+function renderLuxuryBouquet() {
+
+const ns = 'http://www.w3.org/2000/svg';
+
+const foliageLayer = document.getElementById('foliageLayer');
+
+const rosesLayer = document.getElementById('rosesLayer');
+
+const babysBreathLayer = document.getElementById('babysBreathLayer');
+
+if (!foliageLayer || !rosesLayer || !babysBreathLayer) return;
+
+
+
+const el = (tag, attrs = {}) => {
+
+const node = document.createElementNS(ns, tag);
+
+Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+
+return node;
+
+};
+
+
+
+// Helper: Draw a veined rose/eucalyptus leaf
+
+const drawLeaf = (x, y, rx, ry, rot, fill) => {
+
+const g = el('g', { transform: `translate(${x},${y}) rotate(${rot})` });
+
+g.appendChild(el('path', {
+
+d: `M0,${-ry} C${rx},${-ry * 0.45} ${rx},${ry * 0.45} 0,${ry} C${-rx},${ry * 0.45} ${-rx},${-ry * 0.45} 0,${-ry} Z`,
+
+fill
+
+}));
+
+g.appendChild(el('line', {
+
+x1: 0, y1: -ry * 0.8, x2: 0, y2: ry * 0.82,
+
+stroke: 'rgba(255,255,255,0.22)', 'stroke-width': 0.9
+
+}));
+
+foliageLayer.appendChild(g);
+
+};
+
+
+
+// Layered emerald & eucalyptus foliage around bouquet crown
+
+const leaves = [
+
+[102, 134, 15, 34, -52, 'url(#leafEmerald)'],
+
+[136, 98, 14, 32, -24, 'url(#leafEucalyptus)'],
+
+[180, 88, 14, 34, 0, 'url(#leafEmerald)'],
+
+[224, 98, 14, 32, 24, 'url(#leafEucalyptus)'],
+
+[258, 134, 15, 34, 52, 'url(#leafEmerald)'],
+
+[86, 174, 14, 30, -72, 'url(#leafEucalyptus)'],
+
+[274, 174, 14, 30, 72, 'url(#leafEucalyptus)'],
+
+[120, 158, 12, 26, -38, 'url(#leafEmerald)'],
+
+[240, 158, 12, 26, 38, 'url(#leafEmerald)'],
+
+[162, 118, 11, 24, -14, 'url(#leafEmerald)'],
+
+[198, 118, 11, 24, 14, 'url(#leafEmerald)'],
+
+];
+
+leaves.forEach((l) => drawLeaf(...l));
+
+
+
+// Helper: Draw a lush multi-petaled garden rose with spiraling velvet petals
+
+const drawGardenRose = (cx, cy, r, gradId, isBlush = false, seed = 0) => {
+
+const g = el('g', { transform: `translate(${cx},${cy})` });
+
+// Outer ruffled petals (6 overlapping curved scallops)
+
+for (let i = 0; i < 6; i++) {
+
+const a = (i * 60 + seed * 19) * (Math.PI / 180);
+
+const px = Math.cos(a) * (r * 0.44);
+
+const py = Math.sin(a) * (r * 0.44);
+
+g.appendChild(el('circle', {
+
+cx: px.toFixed(1),
+
+cy: py.toFixed(1),
+
+r: (r * 0.62).toFixed(1),
+
+fill: `url(#${gradId})`,
+
+stroke: isBlush ? 'rgba(158,63,83,0.28)' : 'rgba(52,4,10,0.42)',
+
+'stroke-width': 0.8
+
+}));
+
+}
+
+
+
+// Mid-layer cupped petals (5 petals)
+
+for (let i = 0; i < 5; i++) {
+
+const a = (i * 72 + 25 + seed * 13) * (Math.PI / 180);
+
+const px = Math.cos(a) * (r * 0.24);
+
+const py = Math.sin(a) * (r * 0.24);
+
+g.appendChild(el('ellipse', {
+
+cx: px.toFixed(1),
+
+cy: py.toFixed(1),
+
+rx: (r * 0.46).toFixed(1),
+
+ry: (r * 0.38).toFixed(1),
+
+transform: `rotate(${i * 72 + seed * 17} ${px.toFixed(1)} ${py.toFixed(1)})`,
+
+fill: `url(#${gradId})`,
+
+stroke: isBlush ? 'rgba(255,245,246,0.6)' : 'rgba(248,165,174,0.32)',
+
+'stroke-width': 0.85
+
+}));
+
+}
+
+
+
+// Tightly coiled spiral heart of the rose
+
+g.appendChild(el('path', {
+
+d: `M ${-r * 0.18} ${-r * 0.04}
+
+C ${-r * 0.18} ${-r * 0.26}, ${r * 0.22} ${-r * 0.24}, ${r * 0.2} ${0}
+
+C ${r * 0.18} ${r * 0.22}, ${-r * 0.22} ${r * 0.2}, ${-r * 0.12} ${r * 0.02}
+
+C ${-r * 0.06} ${-r * 0.1}, ${r * 0.08} ${-r * 0.08}, ${r * 0.05} ${r * 0.04}`,
+
+fill: 'none',
+
+stroke: isBlush ? 'rgba(180,82,102,0.58)' : 'rgba(255,205,212,0.48)',
+
+'stroke-width': (r * 0.065).toFixed(1),
+
+'stroke-linecap': 'round'
+
+}));
+
+
+
+rosesLayer.appendChild(g);
+
+};
+
+
+
+// 12 lush roses arranged in a balanced dome (back-to-front painter's order)
+
+const roses = [
+
+[136, 128, 26, 'roseBurgundy', false, 1],
+
+[224, 128, 26, 'roseBurgundy', false, 2],
+
+[180, 118, 28, 'roseCrimson', false, 3],
+
+[104, 158, 25, 'roseBlush', true, 4],
+
+[256, 158, 25, 'roseBlush', true, 5],
+
+[146, 158, 29, 'roseVelvet', false, 6],
+
+[214, 158, 29, 'roseCrimson', false, 7],
+
+[180, 152, 30, 'roseBurgundy', false, 8],
+
+[124, 188, 26, 'roseCrimson', false, 9],
+
+[236, 188, 26, 'roseCrimson', false, 10],
+
+[180, 190, 29, 'roseVelvet', false, 11],
+
+[154, 206, 22, 'roseBlush', true, 12],
+
+[206, 206, 22, 'roseBlush', true, 13],
+
+];
+
+roses.forEach((r) => drawGardenRose(...r));
+
+
+
+// Delicate ivory baby's breath clusters organically scattered
+
+const clusters = [
+
+[118, 126], [160, 106], [202, 108], [244, 128],
+
+[92, 178], [268, 178], [162, 174], [198, 174],
+
+[136, 212], [224, 212]
+
+];
+
+clusters.forEach(([x, y]) => {
+
+for (let i = 0; i < 4; i++) {
+
+const ox = (Math.random() - 0.5) * 16;
+
+const oy = (Math.random() - 0.5) * 14;
+
+babysBreathLayer.appendChild(el('circle', {
+
+cx: (x + ox).toFixed(1),
+
+cy: (y + oy).toFixed(1),
+
+r: (1.9 + Math.random() * 1.4).toFixed(1),
+
+fill: '#FFFDF8',
+
+opacity: '0.94'
+
+}));
+
+}
+
+});
+
+}
+
+
+
+/**
+
+* Local photo swapper for Polaroids on Page 4
+
+*/
+
+function previewLocalPhoto(event, imgId) {
+
+const file = event.target.files && event.target.files[0];
+
+if (!file) return;
+
+const reader = new FileReader();
+
+reader.onload = (e) => {
+
+const img = document.getElementById(imgId);
+
+if (img) {
+
+img.src = e.target.result;
+
+showToast('Photo updated!');
+
+}
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+
+
+/**
+
+* YouTube URL parser & updater for Page 6
+
+*/
+
+function extractYouTubeId(url) {
+
+if (!url) return null;
+
+const trimmed = url.trim();
+
+const patterns = [
+
+/(?:youtube\.com\/(?:watch\?.*v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/,
+
+/[?&]v=([A-Za-z0-9_-]{11})/,
+
+/^([A-Za-z0-9_-]{11})$/
+
+];
+
+for (const regex of patterns) {
+
+const match = trimmed.match(regex);
+
+if (match && match[1]) return match[1];
+
+}
+
+return null;
+
+}
+
+
+
+function setPresetSong(videoId, label) {
+
+const iframe = document.getElementById('songIframe');
+
+if (!iframe) return;
+
+iframe.src = `https://www.youtube.com/embed/${videoId}?rel=0`;
+
+showToast(`Now playing: ${label} ♪`);
+
+}
+
+
+
+function updateSongEmbed() {
+
+const input = document.getElementById('youtubeInput');
+
+const iframe = document.getElementById('songIframe');
+
+const id = extractYouTubeId(input ? input.value : '');
+
+if (!id) {
+
+showToast('Please paste a valid YouTube link or video ID.');
+
+return;
+
+}
+
+iframe.src = `https://www.youtube.com/embed/${id}?rel=0`;
+
+input.value = '';
+
+showToast('Christmas song updated! ♪');
+
+}
+
+
+
+/* Custom Web Audio Music-Box + Optional Local Audio Player for "Nahanap Kita" */
+
+const SONG_DURATION_SEC = 72;
+
+let audioCtx = null;
+
+let isPlayingSong = false;
+
+let songTimer = null;
+
+let songPositionSec = 0;
+
+let nextNoteTimeSec = 0;
+
+let noteCursor = 0;
+
+let usingLocalFile = false;
+
+
+
+// Gentle romantic pentatonic/major music-box progression (Hz)
+
+const MELODY_NOTES = [
+
+392.00, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00,
+
+329.63, 392.00, 493.88, 587.33, 523.25, 440.00, 392.00, 329.63,
+
+349.23, 440.00, 523.25, 698.46, 659.25, 587.33, 523.25, 440.00,
+
+392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 523.25, 493.88
+
+];
+
+
+
+function formatClock(sec) {
+
+const s = Math.max(0, Math.floor(sec));
+
+const mins = Math.floor(s / 60);
+
+const rem = s % 60;
+
+return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
+
+}
+
+
+
+function ensureAudioContext() {
+
+const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+
+if (!AudioContextClass) return null;
+
+if (!audioCtx) {
+
+audioCtx = new AudioContextClass();
+
+}
+
+if (audioCtx.state === 'suspended') {
+
+audioCtx.resume().catch(() => {});
+
+}
+
+return audioCtx;
+
+}
+
+
+
+function playChimeNote(freq, startTime) {
+
+const ctx = ensureAudioContext();
+
+if (!ctx) return;
+
+const osc = ctx.createOscillator();
+
+const gain = ctx.createGain();
+
+osc.type = 'sine';
+
+osc.frequency.setValueAtTime(freq, startTime);
+
+
+
+gain.gain.setValueAtTime(0.0001, startTime);
+
+gain.gain.exponentialRampToValueAtTime(0.09, startTime + 0.03);
+
+gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 1.35);
+
+
+
+osc.connect(gain);
+
+gain.connect(ctx.destination);
+
+osc.start(startTime);
+
+osc.stop(startTime + 1.4);
+
+}
+
+
+
+function syncSongUI() {
+
+const playBtn = document.getElementById('songPlayBtn');
+
+const statusEl = document.getElementById('songStatusText');
+
+const timeEl = document.getElementById('songTimeText');
+
+const scrubber = document.getElementById('songScrubber');
+
+const audioEl = document.getElementById('localAudioPlayer');
+
+
+
+if (usingLocalFile && audioEl) {
+
+const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : SONG_DURATION_SEC;
+
+const cur = audioEl.currentTime || 0;
+
+if (scrubber) {
+
+scrubber.max = String(Math.floor(dur));
+
+scrubber.value = String(Math.floor(cur));
+
+}
+
+if (timeEl) timeEl.textContent = `${formatClock(cur)} / ${formatClock(dur)}`;
+
+if (statusEl) statusEl.textContent = isPlayingSong ? 'Playing your uploaded “Nahanap Kita” track' : 'Paused (uploaded track)';
+
+} else {
+
+if (scrubber) {
+
+scrubber.max = String(SONG_DURATION_SEC);
+
+scrubber.value = String(Math.floor(songPositionSec));
+
+}
+
+if (timeEl) timeEl.textContent = `${formatClock(songPositionSec)} / ${formatClock(SONG_DURATION_SEC)}`;
+
+if (statusEl) statusEl.textContent = isPlayingSong ? 'Playing music-box arrangement' : 'Ready to play warm music-box arrangement';
+
+}
+
+
+
+if (playBtn) {
+
+playBtn.textContent = isPlayingSong ? '❚❚ Pause' : '▶ Play Melody';
+
+}
+
+}
+
+
+
+function toggleNahanapKitaPlayer() {
+
+const audioEl = document.getElementById('localAudioPlayer');
+
+
+
+if (usingLocalFile && audioEl) {
+
+if (isPlayingSong) {
+
+audioEl.pause();
+
+isPlayingSong = false;
+
+} else {
+
+audioEl.play().then(() => {
+
+isPlayingSong = true;
+
+syncSongUI();
+
+}).catch(() => {
+
+showToast('Could not play audio file.');
+
+});
+
+return;
+
+}
+
+syncSongUI();
+
+return;
+
+}
+
+
+
+if (isPlayingSong) {
+
+isPlayingSong = false;
+
+clearInterval(songTimer);
+
+songTimer = null;
+
+syncSongUI();
+
+return;
+
+}
+
+
+
+const ctx = ensureAudioContext();
+
+isPlayingSong = true;
+
+nextNoteTimeSec = ctx ? ctx.currentTime + 0.05 : 0;
+
+syncSongUI();
+
+
+
+songTimer = setInterval(() => {
+
+if (!isPlayingSong) return;
+
+const now = audioCtx ? audioCtx.currentTime : 0;
+
+while (audioCtx && nextNoteTimeSec < now + 0.6) {
+
+const freq = MELODY_NOTES[noteCursor % MELODY_NOTES.length];
+
+playChimeNote(freq, nextNoteTimeSec);
+
+noteCursor += 1;
+
+nextNoteTimeSec += 0.55;
+
+}
+
+
+
+songPositionSec += 0.25;
+
+if (songPositionSec >= SONG_DURATION_SEC) {
+
+songPositionSec = 0;
+
+noteCursor = 0;
+
+}
+
+syncSongUI();
+
+}, 250);
+
+}
+
+
+
+function scrubSong(val) {
+
+const num = Number(val) || 0;
+
+const audioEl = document.getElementById('localAudioPlayer');
+
+if (usingLocalFile && audioEl) {
+
+audioEl.currentTime = num;
+
+} else {
+
+songPositionSec = num;
+
+noteCursor = Math.floor(num / 0.55);
+
+}
+
+syncSongUI();
+
+}
+
+
+
+function loadLocalSongFile(event) {
+
+const file = event.target.files && event.target.files[0];
+
+const audioEl = document.getElementById('localAudioPlayer');
+
+if (!file || !audioEl) return;
+
+
+
+clearInterval(songTimer);
+
+songTimer = null;
+
+usingLocalFile = true;
+
+isPlayingSong = false;
+
+
+
+const objectUrl = URL.createObjectURL(file);
+
+audioEl.src = objectUrl;
+
+audioEl.onloadedmetadata = () => syncSongUI();
+
+audioEl.onended = () => {
+
+isPlayingSong = false;
+
+syncSongUI();
+
+};
+
+
+
+audioEl.play().then(() => {
+
+isPlayingSong = true;
+
+syncSongUI();
+
+showToast(`Loaded: ${file.name}`);
+
+}).catch(() => {
+
+syncSongUI();
+
+showToast(`Loaded: ${file.name} — tap Play`);
+
+});
+
+}
+
+
+
+let toastTimer = null;
+
+function showToast(msg) {
+
+const toast = document.getElementById('toast');
+
+toast.textContent = msg;
+
+toast.style.opacity = '1';
+
+clearTimeout(toastTimer);
+
+toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 2400);
+
+}
+
+
+
+window.addEventListener('DOMContentLoaded', () => {
+
+createStardust();
+
+renderLuxuryBouquet();
+
+updateProgressDots(1);
+
+});
+
+</script>
+
+</body>
+
+</html>
+<!-- ...Page 5, Page 6, and any other sections above... -->
+
+  <script>
+    (function setupBouquetPetals() {
+      const bouquet = document.getElementById('luxeBouquetSvg');
+      const layer = document.getElementById('petalBurstLayer');
+      if (!bouquet || !layer) return;
+
+      bouquet.style.cursor = 'pointer';
+
+      function spawnPetals(clientX, clientY, count = 14) {
+        const rect = layer.getBoundingClientRect();
+        const originX = clientX ? clientX - rect.left : rect.width * 0.5;
+        const originY = clientY ? clientY - rect.top : rect.height * 0.35;
+
+        for (let i = 0; i < count; i++) {
+          const petal = document.createElement('span');
+          const spreadX = (Math.random() - 0.5) * 140;
+          const driftX = spreadX + (Math.random() - 0.5) * 110;
+          const fallY = 170 + Math.random() * 140;
+          const spin = (Math.random() > 0.5 ? 1 : -1) * (140 + Math.random() * 220);
+          const duration = 1900 + Math.random() * 1200;
+          const scale = 0.7 + Math.random() * 0.55;
+
+          petal.className = 'falling-petal';
+          petal.style.left = `${originX + spreadX * 0.35}px`;
+          petal.style.top = `${originY + (Math.random() - 0.5) * 45}px`;
+          petal.style.setProperty('--drift-x', `${driftX}px`);
+          petal.style.setProperty('--fall-y', `${fallY}px`);
+          petal.style.setProperty('--spin', `${spin}deg`);
+          petal.style.setProperty('--duration', `${duration}ms`);
+          petal.style.transform = `scale(${scale})`;
+
+          layer.appendChild(petal);
+          petal.addEventListener('animationend', () => petal.remove(), { once: true });
+        }
+      }
+
+      bouquet.addEventListener('click', (e) => {
+        spawnPetals(e.clientX, e.clientY, 16);
+      });
+    })();
+  </script>
+</body>
+-From meymey
